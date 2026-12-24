@@ -17,8 +17,13 @@ float rand_row(float y) {
 	return fract(sin(y * 127.1 + floor(TIME * jitter_frequency) * 311.7) * 43758.5453);
 }
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec2 uv = UV;
 
 	float row = floor(uv.y * 28.0);
@@ -42,5 +47,5 @@ void fragment() {
 	tinted += holo_color.rgb * sweep;
 
 	float final_a = max(tex_c.a, max(a_r, a_b) * 0.4) * alpha_scale * scan_mod * flicker;
-	COLOR = vec4(tinted * scan_mod, final_a) * mod_color;
+	COLOR = vec4(tinted * scan_mod, final_a) * v_modulate;
 }
