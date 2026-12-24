@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/torchlit_2d/shaders/02_pixel_outline.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/outline_color = Color(0.04, 0.04, 0.08, 1)
+shader_parameter/outline_width = 1.0
+shader_parameter/use_diagonal_samples = false
+shader_parameter/inner_outline = false
+shader_parameter/alpha_threshold = 0.1
+shader_parameter/pulse_speed = 0.0
+shader_parameter/pulse_min_alpha = 1.0
