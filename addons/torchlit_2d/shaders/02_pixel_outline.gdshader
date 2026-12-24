@@ -15,8 +15,13 @@ bool in_uv_bounds(vec2 uv) {
 	return uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0;
 }
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec4 tex = texture(TEXTURE, UV);
 	vec2 px = TEXTURE_PIXEL_SIZE * outline_width;
 
@@ -65,5 +70,5 @@ void fragment() {
 		}
 	}
 
-	COLOR = out_col * mod_color;
+	COLOR = out_col * v_modulate;
 }
