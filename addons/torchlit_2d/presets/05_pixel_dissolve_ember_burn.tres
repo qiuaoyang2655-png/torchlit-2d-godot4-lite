@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/torchlit_2d/shaders/05_pixel_dissolve.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/dissolve_amount = 0.42
+shader_parameter/pixel_density = 32.0
+shader_parameter/edge_width = 0.1
+shader_parameter/edge_color_inner = Color(1, 0.94, 0.45, 1)
+shader_parameter/edge_color_outer = Color(1, 0.24, 0.05, 1)
+shader_parameter/edge_glow = 1.75
+shader_parameter/vertical_bias = 0.35
+shader_parameter/auto_animate_speed = 0.8
