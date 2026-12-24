@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/torchlit_2d/shaders/03_metallic_glint.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/glint_color = Color(1, 0.86, 0.36, 1)
+shader_parameter/glint_intensity = 1.4
+shader_parameter/glint_width = 0.2
+shader_parameter/glint_softness = 0.06
+shader_parameter/glint_angle_deg = 24.0
+shader_parameter/sweep_speed = 0.7
+shader_parameter/pause_interval = 2.6
+shader_parameter/secondary_band_strength = 0.65
+shader_parameter/luminance_mask = 0.1
