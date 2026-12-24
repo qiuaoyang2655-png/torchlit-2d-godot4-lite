@@ -29,8 +29,13 @@ float value_noise(vec2 p) {
 	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec4 tex = texture(TEXTURE, UV);
 
 	vec2 grid_uv = floor(UV * pixel_density) / pixel_density;
@@ -50,5 +55,5 @@ void fragment() {
 	vec3 burn_rgb = mix(edge_color_outer.rgb, edge_color_inner.rgb, edge_t) * edge_glow;
 	vec3 final_rgb = mix(tex.rgb, burn_rgb, is_edge);
 
-	COLOR = vec4(final_rgb, tex.a * alive) * mod_color;
+	COLOR = vec4(final_rgb, tex.a * alive) * v_modulate;
 }
