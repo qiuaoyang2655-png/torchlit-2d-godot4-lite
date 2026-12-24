@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/torchlit_2d/shaders/06_hologram_ghost.gdshader" id="1_sh"]
+
+[resource]
+shader = ExtResource("1_sh")
+shader_parameter/holo_color = Color(0.28, 1, 0.62, 1)
+shader_parameter/tint_strength = 0.76
+shader_parameter/alpha_scale = 0.62
+shader_parameter/scanline_density = 64.0
+shader_parameter/scanline_speed = 1.25
+shader_parameter/scanline_strength = 0.24
+shader_parameter/jitter_amount = 0.006
+shader_parameter/jitter_frequency = 4.0
+shader_parameter/chromatic_offset = 0.004
+shader_parameter/flicker_strength = 0.22
