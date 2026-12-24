@@ -10,8 +10,13 @@ uniform float pulse_speed : hint_range(0.0, 20.0, 0.5) = 0.0;
 uniform float edge_softness : hint_range(0.0, 1.0, 0.01) = 0.0;
 uniform bool preserve_luminance = false;
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec4 tex = texture(TEXTURE, UV);
 
 	float pulse = 1.0;
@@ -33,5 +38,5 @@ void fragment() {
 	}
 
 	vec3 final_rgb = mix(tex.rgb, target_rgb, amt * flash_color.a);
-	COLOR = vec4(final_rgb, tex.a) * mod_color;
+	COLOR = vec4(final_rgb, tex.a) * v_modulate;
 }
