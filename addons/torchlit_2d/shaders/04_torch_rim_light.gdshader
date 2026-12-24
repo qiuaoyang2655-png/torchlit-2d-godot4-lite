@@ -16,8 +16,13 @@ bool in_uv_bounds(vec2 uv) {
 	return uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0;
 }
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec4 tex = texture(TEXTURE, UV);
 
 	vec2 dir = normalize(light_direction + vec2(0.0001));
@@ -43,7 +48,7 @@ void fragment() {
 	vec3 warm_fill = rim_color.rgb * ambient_warmth * flicker * is_solid;
 	vec3 final_rgb = tex.rgb + warm_fill + rim_color.rgb * rim * rim_color.a;
 
-	COLOR = vec4(final_rgb, tex.a) * mod_color;
+	COLOR = vec4(final_rgb, tex.a) * v_modulate;
 }
 
 void light() {
