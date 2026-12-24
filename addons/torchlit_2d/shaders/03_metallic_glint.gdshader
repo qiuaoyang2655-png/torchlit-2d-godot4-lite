@@ -12,8 +12,13 @@ uniform float pause_interval : hint_range(1.0, 5.0, 0.1) = 2.4;
 uniform float secondary_band_strength : hint_range(0.0, 1.0, 0.05) = 0.45;
 uniform float luminance_mask : hint_range(0.0, 1.0, 0.05) = 0.15;
 
+varying vec4 v_modulate;
+
+void vertex() {
+	v_modulate = COLOR;
+}
+
 void fragment() {
-	vec4 mod_color = COLOR;
 	vec4 tex = texture(TEXTURE, UV);
 
 	float rad = radians(glint_angle_deg);
@@ -35,5 +40,5 @@ void fragment() {
 	float shine = clamp((band1 + band2) * mask, 0.0, 1.5);
 	vec3 final_rgb = tex.rgb + glint_color.rgb * shine * glint_intensity * glint_color.a;
 
-	COLOR = vec4(final_rgb, tex.a) * mod_color;
+	COLOR = vec4(final_rgb, tex.a) * v_modulate;
 }
